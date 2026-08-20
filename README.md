@@ -6,7 +6,7 @@ See [GDD.md](GDD.md) for the full design and roadmap.
 
 ## Play the beta
 
-**Live build:** _(URL goes here after the first deploy)_ — desktop browser + keyboard.
+**Live build:** https://arcade-adventures-iyxpf.ondigitalocean.app — desktop browser + keyboard.
 
 ## Run locally
 
@@ -21,7 +21,8 @@ scripts/serve-web.sh           # serve dist/ on http://localhost:8765
 
 ## Deploying
 
-The beta is a DigitalOcean App Platform service (see `.do/app.yaml`) that builds the `Dockerfile`
+The beta is a DigitalOcean App Platform service (app id `0fe62b7e-1dfa-4826-90e1-1af3a9bbcbb8`, see `.do/app.yaml`;
+change the spec with `doctl apps update <id> --spec .do/app.yaml`) that builds the `Dockerfile`
 (Rust → wasm → nginx) on every push to `main` of the deploy mirror **ThadPinch/arcade-adventures**.
 
 - Everett's repo (`EP12355/Arcade-game`) is the `upstream` remote; `scripts/sync-upstream.sh`

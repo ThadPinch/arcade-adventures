@@ -29,6 +29,7 @@ and "ready for strangers". Ordered by how fast a tester would notice.
 - [ ] The "* LOCAL ARCADE *" sign sits under the HUD box at the new window size — move the sign to the right or center it over the map.
 - [ ] Remaining non-ASCII glyphs in minigame strings (`→`, `·`) — check they render; `·` and `—` probably do, `→` probably doesn't.
 - [ ] `App::last_result` and `ArcadeNpc::pos()` are unused (compiler warnings).
+- [ ] Browser console repeats `glBindTexture called with an already deleted texture ID` on scene changes — a macroquad font-atlas warning, harmless; ignore unless rendering breaks.
 - [ ] `features = ["audio"]` in `Cargo.toml` pulls the whole audio stack into the wasm for a silent game. Either add sounds (the web bundle already supports them) or set `default-features = false`.
 - [ ] $0.50 play cost is hard-coded in `app.rs` *and* in six label strings in `world.rs:28-33`.
 
