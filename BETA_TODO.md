@@ -23,6 +23,8 @@ and "ready for strangers". Ordered by how fast a tester would notice.
 
 ## P2 — rough edges
 
+- [ ] HUD box (top-left) is drawn over every minigame's title ("Whack-a-Critter" etc.) — `app.rs` draws `ui::draw_hud` after `game.draw()`; move the HUD or the title.
+- [ ] Prize wall footer hint ("Up / Down choose ...") is drawn under the counter desk at the bottom (`ui.rs:317` vs desk at `screen_height()-120`).
 - [ ] Prize wall rows 5–6 overlap the counter desk art (`ui.rs:235` rows vs `ui.rs:188` desk at `screen_height()-120`). Also the inventory panel (`ui.rs:274`).
 - [ ] The "* LOCAL ARCADE *" sign sits under the HUD box at the new window size — move the sign to the right or center it over the map.
 - [ ] Remaining non-ASCII glyphs in minigame strings (`→`, `·`) — check they render; `·` and `—` probably do, `→` probably doesn't.
