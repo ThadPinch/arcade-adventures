@@ -193,7 +193,7 @@ impl TargetGallery {
             }
             Phase::Done { tickets, score } => {
                 draw_text(
-                    &format!("{score} pts → +{tickets} tickets · Space"),
+                    &format!("{score} pts -> +{tickets} tickets · Space"),
                     left,
                     top + h + 28.0,
                     22.0,

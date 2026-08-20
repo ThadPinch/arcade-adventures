@@ -1,0 +1,30 @@
+# DigitalOcean App Platform spec for the Arcade Adventures web beta.
+#   first time:  doctl apps create --spec .do/app.yaml
+#   later edits: doctl apps update <APP_ID> --spec .do/app.yaml
+# Deploys automatically on every push to main of the GitHub repo below.
+name: arcade-adventures
+region: sfo
+ingress:
+  rules:
+  - component:
+      name: web
+    match:
+      path:
+        prefix: /
+services:
+- name: web
+  github:
+    repo: ThadPinch/arcade-adventures
+    branch: main
+    deploy_on_push: true
+  source_dir: /
+  dockerfile_path: Dockerfile
+  http_port: 80
+  instance_count: 1
+  instance_size_slug: apps-s-1vcpu-0.5gb
+  health_check:
+    http_path: /healthz
+    initial_delay_seconds: 10
+    period_seconds: 10
+    timeout_seconds: 5
+    failure_threshold: 3

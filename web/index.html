@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcade Adventures — Beta</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: #121020; color: #b8b0cc;
+      font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+    }
+    body { display: flex; flex-direction: column; align-items: center; }
+    header, footer {
+      flex: 0 0 auto; width: 100%; box-sizing: border-box;
+      padding: 6px 14px; text-align: center;
+    }
+    header { color: #ff78b4; font-weight: bold; letter-spacing: .08em; }
+    header small { color: #7a7090; font-weight: normal; letter-spacing: 0; margin-left: 1em; }
+    footer { color: #7a7090; font-size: 12px; }
+    footer kbd {
+      display: inline-block; padding: 0 5px; border: 1px solid #3a3352; border-radius: 3px;
+      background: #1c1830; color: #d8d0ee; font: inherit;
+    }
+    #stage { flex: 1 1 auto; min-height: 0; min-width: 0; width: 100%; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    #frame { position: relative; }
+    /* The canvas keeps a fixed logical size (what the game sees); CSS scales it to fit. */
+    #glcanvas {
+      display: block; width: 1040px; height: 680px; background: #121020;
+      transform-origin: top left; outline: none;
+      box-shadow: 0 0 0 1px #2a2440, 0 0 40px rgba(255,120,180,.15);
+    }
+    #loading {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #ff78b4; pointer-events: none; font-size: 18px;
+    }
+    #loading.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>ARCADE ADVENTURES <small>beta · desktop browser + keyboard</small></header>
+
+  <div id="stage">
+    <div id="frame">
+      <canvas id="glcanvas" tabindex="1"></canvas>
+      <div id="loading">Loading the arcade…</div>
+    </div>
+  </div>
+
+  <footer>
+    <kbd>WASD</kbd>/<kbd>Arrows</kbd> move &nbsp;·&nbsp; <kbd>E</kbd>/<kbd>Space</kbd> interact &nbsp;·&nbsp;
+    <kbd>Esc</kbd> leave game / shop &nbsp;·&nbsp; <kbd>1</kbd>–<kbd>9</kbd> use prizes
+    &nbsp;·&nbsp; if keys stop working, click the game once.
+  </footer>
+
+  <script src="mq_js_bundle.js"></script>
+  <script>
+    (function () {
+      var W = 1040, H = 680;               // must match window_conf() in src/main.rs
+      var canvas = document.getElementById("glcanvas");
+      var frame = document.getElementById("frame");
+      var stage = document.getElementById("stage");
+
+      function fit() {
+        var s = Math.min(stage.clientWidth / W, stage.clientHeight / H, 2);
+        s = Math.max(s, 0.25);
+        canvas.style.transform = "scale(" + s + ")";
+        frame.style.width = (W * s) + "px";
+        frame.style.height = (H * s) + "px";
+      }
+      window.addEventListener("resize", fit);
+      fit();
+
+      canvas.addEventListener("mousedown", function () { canvas.focus(); });
+      window.addEventListener("load", function () { canvas.focus(); });
+
+      // Hide the loading label once the wasm module is running (or after 20s regardless).
+      var loading = document.getElementById("loading");
+      var started = Date.now();
+      (function poll() {
+        if ((typeof wasm_exports !== "undefined" && wasm_exports) || Date.now() - started > 20000) {
+          loading.classList.add("hidden");
+        } else {
+          setTimeout(poll, 100);
+        }
+      })();
+
+      load("arcade-adventures.wasm");
+    })();
+  </script>
+</body>
+</html>

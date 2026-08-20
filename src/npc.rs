@@ -153,7 +153,7 @@ impl ArcadeNpc {
             NpcState::Playing { timer, machine } => {
                 let timer = timer - dt;
                 // Bounce in place while "playing"
-                self.y += (self.bob * 8.0).sin() * 0.15;
+                self.y += (self.bob * 8.0).sin() * 9.0 * dt;
                 if timer <= 0.0 {
                     let cheer = match machine {
                         MinigameId::ClawCrane => "Almost had it!",
@@ -172,7 +172,7 @@ impl ArcadeNpc {
     }
 
     pub fn startle(&mut self) {
-        self.comment = Some(("Whoa — bouncy!".into(), 1.8));
+        self.comment = Some(("Whoa - bouncy!".into(), 1.8));
         self.state = NpcState::Wander { timer: 0.6 };
     }
 
@@ -235,7 +235,7 @@ impl ArcadeNpc {
 
         // Playing indicator
         if matches!(self.state, NpcState::Playing { .. }) {
-            draw_text("♫", sx + 10.0, sy - 10.0, 16.0, GOLD);
+            draw_text("~", sx + 10.0, sy - 10.0, 16.0, GOLD);
         }
     }
 }

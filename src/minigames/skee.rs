@@ -118,7 +118,7 @@ impl SkeeBall {
         draw_rectangle(cx - 55.0, lane_top, 110.0, lane_bot - lane_top, Color::from_rgba(120, 55, 50, 255));
         draw_rectangle(cx - 48.0, lane_top + 8.0, 96.0, lane_bot - lane_top - 16.0, Color::from_rgba(150, 70, 60, 255));
 
-        // Scoring rings (far → near)
+        // Scoring rings (far -> near)
         let rings = [
             (lane_top + 40.0, 16.0, 50, Color::from_rgba(255, 220, 60, 255)),
             (lane_top + 85.0, 26.0, 40, Color::from_rgba(255, 180, 50, 255)),

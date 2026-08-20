@@ -228,7 +228,7 @@ impl WhackACritter {
             } => {
                 draw_text(
                     &format!(
-                        "{hits} pts · best combo x{combo_best} → +{tickets} tickets · Space"
+                        "{hits} pts · best combo x{combo_best} -> +{tickets} tickets · Space"
                     ),
                     left,
                     top + h + 28.0,

@@ -2,8 +2,8 @@ use crate::economy::Economy;
 use macroquad::prelude::*;
 
 pub const CLERK_GREETINGS: &[&str] = &[
-    "Hey kid! Tickets get you prizes — what looks good?",
-    "Nice haul today. Don't spend it all in one place… or do!",
+    "Hey kid! Tickets get you prizes - what looks good?",
+    "Nice haul today. Don't spend it all in one place... or do!",
     "The plushies are going fast. Just saying.",
     "Welcome back! Need anything from the wall?",
 ];
@@ -68,7 +68,7 @@ pub fn draw_title(budget: i32) {
         Color::from_rgba(255, 220, 100, 255),
     );
     draw_text(
-        "← → adjust     Enter to walk in",
+        "< > adjust     Enter to walk in",
         cx - 120.0,
         280.0,
         18.0,
@@ -112,17 +112,17 @@ pub fn draw_hud(economy: &Economy) {
     let buff_y = 78.0;
     let mut buffs = String::new();
     if economy.buffs.speed_timer > 0.0 {
-        buffs.push_str(&format!("⚡{:.0}s ", economy.buffs.speed_timer));
+        buffs.push_str(&format!("FAST {:.0}s ", economy.buffs.speed_timer));
     }
     if economy.buffs.sticker_timer > 0.0 {
-        buffs.push_str(&format!("★stickers {:.0}s ", economy.buffs.sticker_timer));
+        buffs.push_str(&format!("STICKERS {:.0}s ", economy.buffs.sticker_timer));
     }
     if economy.buffs.free_play {
-        buffs.push_str("🎫free play ");
+        buffs.push_str("FREE PLAY ");
     }
     let mult = economy.ticket_mult();
     if mult > 1.01 {
-        buffs.push_str(&format!("🎟️x{:.2}", mult));
+        buffs.push_str(&format!("TICKETS x{:.2}", mult));
     }
     if !buffs.is_empty() {
         draw_text(&buffs, 18.0, buff_y, 16.0, Color::from_rgba(180, 220, 255, 255));
@@ -134,7 +134,7 @@ pub fn draw_inventory_bar(economy: &Economy) {
     draw_rectangle(8.0, y, 420.0, 66.0, Color::from_rgba(10, 8, 18, 200));
     draw_text("Bag (1-9 use)", 16.0, y + 18.0, 16.0, GRAY);
     if economy.inventory.is_empty() {
-        draw_text("Empty — win prizes from Rita", 16.0, y + 42.0, 16.0, Color::from_rgba(120, 110, 140, 255));
+        draw_text("Empty - win prizes from Rita", 16.0, y + 42.0, 16.0, Color::from_rgba(120, 110, 140, 255));
         return;
     }
     for (i, item) in economy.inventory.iter().enumerate().take(9) {
@@ -242,7 +242,7 @@ pub fn draw_prize_shop(economy: &Economy, cursor: usize, clerk_line: usize) {
                 40.0,
                 Color::from_rgba(70, 45, 100, 255),
             );
-            draw_text("▶", 58.0, y, 22.0, Color::from_rgba(255, 200, 80, 255));
+            draw_text(">", 58.0, y, 22.0, Color::from_rgba(255, 200, 80, 255));
         }
         let can_afford = economy.tickets >= prize.cost;
         let color = if selected {
@@ -253,7 +253,7 @@ pub fn draw_prize_shop(economy: &Economy, cursor: usize, clerk_line: usize) {
             Color::from_rgba(110, 100, 120, 255)
         };
         draw_text(
-            &format!("{}  —  {}t", prize.name, prize.cost),
+            &format!("{}  -  {}t", prize.name, prize.cost),
             80.0,
             y,
             20.0,
@@ -314,7 +314,7 @@ pub fn draw_prize_shop(economy: &Economy, cursor: usize, clerk_line: usize) {
     }
 
     draw_text(
-        "↑↓ choose    E / Enter buy    Esc leave",
+        "Up / Down choose    E / Enter buy    Esc leave",
         60.0,
         screen_height() - 40.0,
         18.0,

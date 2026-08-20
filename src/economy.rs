@@ -23,7 +23,7 @@ impl Prize {
                 id: PrizeId::GummyPack,
                 name: "Gummy Pack",
                 cost: 5,
-                effect_hint: "Use: sugar rush — move faster",
+                effect_hint: "Use: sugar rush - move faster",
             },
             Prize {
                 id: PrizeId::BouncyBall,
@@ -35,7 +35,7 @@ impl Prize {
                 id: PrizeId::StickerSheet,
                 name: "Sticker Sheet",
                 cost: 10,
-                effect_hint: "Use: stickers — NPCs notice you",
+                effect_hint: "Use: stickers - NPCs notice you",
             },
             Prize {
                 id: PrizeId::MiniFigure,
@@ -197,11 +197,11 @@ impl Economy {
                 self.inventory.remove(idx);
                 self.buffs.free_play = true;
                 Ok(UseResult::Message(
-                    "Mini Figure power — next game is free!".into(),
+                    "Mini Figure power - next game is free!".into(),
                 ))
             }
             PrizeId::PixelPlush | PrizeId::LuckySockPlush => Ok(UseResult::Message(format!(
-                "{} works while you hold it — keep it in your bag!",
+                "{} works while you hold it - keep it in your bag!",
                 item.name
             ))),
         }

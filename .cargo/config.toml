@@ -1,0 +1,5 @@
+# quad-snd 0.2.8 (macroquad's web audio backend) declares its JS imports with a bare
+# `extern "C"` block; current rust-lld refuses to link those unless told that undefined
+# symbols are wasm imports. Applies to the browser target only.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--allow-undefined"]

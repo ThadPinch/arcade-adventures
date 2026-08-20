@@ -71,7 +71,7 @@ impl LocalArcade {
             // West / south machines
             (tile_rect(3, 10), Interactable::Machine(MinigameId::MazeMunch)),
             (tile_rect(6, 10), Interactable::Machine(MinigameId::WhackACritter)),
-            // Prize counter — interact from the front of the desk
+            // Prize counter - interact from the front of the desk
             (tile_rect(18, 5), Interactable::PrizeCounter),
             // Exit door
             (tile_rect(10, 12), Interactable::ExitDoor),
@@ -246,9 +246,11 @@ impl LocalArcade {
 
         // Sign
         let pulse = ((get_time() as f32 * 3.0).sin() * 0.5 + 0.5) * 40.0;
+        let sign = "* LOCAL ARCADE *";
+        let sign_w = measure_text(sign, None, 22, 1.0).width;
         draw_text(
-            "★ LOCAL ARCADE ★",
-            origin.x + 14.0,
+            sign,
+            origin.x + (MAP_W as f32 * TILE * DRAW_SCALE - sign_w) * 0.5,
             origin.y - 8.0,
             22.0,
             Color::from_rgba(255, 120 + pulse as u8, 180, 255),

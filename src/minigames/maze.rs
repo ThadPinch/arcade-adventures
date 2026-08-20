@@ -256,7 +256,7 @@ impl MazeMunch {
             }
             Phase::Done { tickets, collected } => {
                 draw_text(
-                    &format!("{collected} pellets → +{tickets} tickets · Space"),
+                    &format!("{collected} pellets -> +{tickets} tickets · Space"),
                     ox,
                     oy + H as f32 * cell + 22.0,
                     22.0,

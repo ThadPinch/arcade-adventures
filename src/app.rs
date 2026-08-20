@@ -27,6 +27,8 @@ pub struct App {
     pub message: Option<(String, f32)>,
     pub prize_cursor: usize,
     pub clerk_line: usize,
+    /// Cents to hand back if the player walks out of the current minigame (0 for a free play).
+    pub play_refund_cents: i32,
 }
 
 impl App {
@@ -44,6 +46,7 @@ impl App {
             message: None,
             prize_cursor: 0,
             clerk_line: 0,
+            play_refund_cents: 0,
         }
     }
 
@@ -204,13 +207,14 @@ impl App {
                 const PLAY_COST_CENTS: i32 = 50;
                 let free = self.economy.buffs.free_play;
                 if !self.economy.try_spend_cents(PLAY_COST_CENTS) {
-                    self.set_message("Not enough cash — try the prize counter or leave.".into());
+                    self.set_message("Not enough cash - try the prize counter or leave.".into());
                     return;
                 }
                 if free {
-                    self.set_message("Mini Figure — this one's on the house!".into());
+                    self.set_message("Mini Figure - this one's on the house!".into());
                 }
                 self.active_game = Some(Minigame::new(id));
+                self.play_refund_cents = if free { 0 } else { PLAY_COST_CENTS };
                 self.scene = Scene::Minigame;
                 self.last_result = None;
             }
@@ -219,10 +223,16 @@ impl App {
 
     fn update_minigame(&mut self) {
         if is_key_pressed(KeyCode::Escape) {
-            self.economy.cash_cents += 50;
+            let refund = self.play_refund_cents;
+            self.economy.cash_cents += refund;
+            self.play_refund_cents = 0;
             self.active_game = None;
             self.scene = Scene::Arcade;
-            self.set_message("Walked away — coin returned.".into());
+            self.set_message(if refund > 0 {
+                "Walked away - coin returned.".into()
+            } else {
+                "Walked away - free play used up.".into()
+            });
             return;
         }
 
